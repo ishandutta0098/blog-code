@@ -1,11 +1,9 @@
-"id","name","age","gender","city","salary"
-1,"Alice",28,"Female","New York",60000
-2,"Bob",35,"Male","Los Angeles",75000
-3,"Charlie",22,"Male","Chicago",55000
-4,"Diana",31,"Female","New York",80000
-5,"Ethan",42,"Male","Houston",95000
-6,"Fiona",29,"Female","Chicago",72000
-7,"George",38,"Male","Los Angeles",88000
-8,"Hannah",25,"Female","Houston",62000
-9,"Ivan",33,"Male","New York",78000
-10,"Jane",30,"Female","Chicago",68000
+Name,Age,City,Salary,Department
+John Doe,30,New York,70000,Sales
+Jane Smith,24,Los Angeles,60000,Marketing
+Peter Jones,35,New York,80000,Sales
+Alice Brown,29,Chicago,65000,Marketing
+Michael White,42,Houston,90000,Engineering
+Sarah Green,27,Los Angeles,55000,HR
+David Black,31,New York,72000,Sales
+Emily Blue,33,Chicago,68000,Engineering

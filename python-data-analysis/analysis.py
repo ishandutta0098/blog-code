@@ -1,80 +1,36 @@
 import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-import os
 
-def load_data(filepath):
-    """Loads data from a CSV file."""
-    if not os.path.exists(filepath):
-        print(f"Error: File not found at {filepath}")
-        return None
-    return pd.read_csv(filepath)
+def analyze_data(file_path):
+    try:
+        df = pd.read_csv(file_path)
+        print("Data loaded successfully:")
+        print(df.head())
 
-def perform_analysis(df):
-    """Performs basic data analysis."""
-    if df is None:
-        return
+        print("\nBasic statistics:")
+        print(df.describe())
 
-    print("Data Head:")
-    print(df.head())
-    print("\nData Info:")
-    df.info()
-    print("\nSummary Statistics:")
-    print(df.describe())
+        # Example: Calculate the mean of a numeric column (if it exists)
+        numeric_cols = df.select_dtypes(include=['number']).columns
+        if not numeric_cols.empty:
+            for col in numeric_cols:
+                print(f"\nMean of {col}: {df[col].mean()}")
+        else:
+            print("\nNo numeric columns found for mean calculation.")
 
-    # Average salary by city
-    avg_salary_by_city = df.groupby('city')['salary'].mean().sort_values()
-    print("\nAverage salary by city:")
-    print(avg_salary_by_city)
+        # Example: Count unique values in a categorical column (if it exists)
+        categorical_cols = df.select_dtypes(include=['object']).columns
+        if not categorical_cols.empty:
+            for col in categorical_cols:
+                print(f"\nUnique values in {col}:")
+                print(df[col].value_counts())
+        else:
+            print("\nNo categorical columns found for unique value counts.")
 
-    return avg_salary_by_city
+    except FileNotFoundError:
+        print(f"Error: The file {file_path} was not found.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
 
-def create_visualizations(df, avg_salary_by_city):
-    """Creates and saves visualizations."""
-    if df is None:
-        return
-
-    output_dir = 'plots'
-    if not os.path.exists(output_dir):
-        os.makedirs(output_dir)
-
-    # Age distribution
-    plt.figure(figsize=(10, 6))
-    sns.histplot(df['age'], bins=10, kde=True)
-    plt.title('Age Distribution')
-    plt.xlabel('Age')
-    plt.ylabel('Frequency')
-    plt.savefig(os.path.join(output_dir, 'age_distribution.png'))
-    plt.close()
-
-    # Salary by gender
-    plt.figure(figsize=(10, 6))
-    sns.boxplot(x='gender', y='salary', data=df)
-    plt.title('Salary Distribution by Gender')
-    plt.xlabel('Gender')
-    plt.ylabel('Salary')
-    plt.savefig(os.path.join(output_dir, 'salary_by_gender.png'))
-    plt.close()
-
-    # Average salary by city
-    if avg_salary_by_city is not None:
-        plt.figure(figsize=(10, 6))
-        avg_salary_by_city.plot(kind='barh')
-        plt.title('Average Salary by City')
-        plt.xlabel('Average Salary')
-        plt.ylabel('City')
-        plt.tight_layout()
-        plt.savefig(os.path.join(output_dir, 'avg_salary_by_city.png'))
-        plt.close()
-
-    print(f"\nVisualizations saved to the '{output_dir}' directory.")
-
-def main():
-    """Main function to run the analysis."""
-    filepath = 'data.csv'
-    df = load_data(filepath)
-    avg_salary_by_city = perform_analysis(df)
-    create_visualizations(df, avg_salary_by_city)
-
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    csv_file_path = "data.csv"
+    analyze_data(csv_file_path)
